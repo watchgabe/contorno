@@ -161,9 +161,14 @@ const galleryImages = [
   /* Build page opens on the write-up, wider than the default suite block. Title matches "the homes" on the home page. */
   .suite.build-top { max-width: none; width: 85vw; padding: calc(var(--nav-h) + 72px) 0 110px; gap: 6vw; align-items: center; }
   .build-top .suite-body { padding-right: 0; }
+  /* The opening fits one screen on load: photo runs the full height between the menu and the bottom edge. */
+  .suite.build-top { box-sizing: border-box; height: 100svh; min-height: 560px; padding-top: calc(var(--nav-h) + 32px); padding-bottom: 32px; }
+  .build-top .suite-image { aspect-ratio: auto; height: 100%; }
   .build-title { font-family: "Gabarito", sans-serif; font-weight: 400; font-size: clamp(54px, 8vw, 120px); line-height: .95; letter-spacing: -.04em; color: var(--ink); margin: 0 0 34px; }
   .build-top .suite-copy { max-width: 640px; font-size: 17px; }
   @media (max-width: 960px) {
+    .suite.build-top { height: auto; }
+    .build-top .suite-image { aspect-ratio: 4 / 5; height: auto; }
     .suite.build-top { width: auto; padding: calc(var(--nav-h) + 40px) 24px 80px; }
     .build-title { margin-bottom: 22px; }
   }
