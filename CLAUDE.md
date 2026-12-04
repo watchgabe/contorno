@@ -32,7 +32,8 @@ While the site is in review the whole site is behind a password (see Gate below)
 | Puerto Guide (`/guide`) | `src/pages/guide.astro`, data in `src/data/guide.json` |
 | Home pages for each unit (`/homes/<slug>`, `/penthouse`) | `src/pages/homes/[slug].astro`, content in `src/data/homes.ts` |
 | Checkout demo (`/checkout`) | `src/pages/checkout.astro`, `public/checkout-demo.js` |
-| Menu | `src/components/Nav.astro` |
+| Menu and the EN / ES switch | `src/components/Nav.astro` |
+| Spanish version | `public/i18n/es.json` (key = the English text on the page) and `public/lang.js` |
 | Footer | `src/components/Footer.astro` |
 | Colors, fonts, shared CSS | `src/styles/global.css` |
 | `<head>`, fonts, page shell | `src/layouts/BaseLayout.astro` |
@@ -43,6 +44,10 @@ While the site is in review the whole site is behind a password (see Gate below)
 New page: add `src/pages/<name>.astro` and it becomes `/<name>`.
 
 The four homes: La Escultura (Penthouse, available), La Valquiria (Loft 5, available), La Artista (Loft 1, coming soon), La Poeta (Loft 6, coming soon). Several details on the coming soon homes are bracketed placeholders until confirmed.
+
+## Spanish
+
+The EN / ES switch sits in the menu next to Instagram. English is the text in the pages. `public/lang.js` swaps each line for its Spanish version from `public/i18n/es.json` and remembers the choice. When you change or add English copy on a page, add the same English text as a key in `es.json`, or that line stays in English in Spanish mode. Spanish copy follows the same writing rules (no em dashes, no AI patterns, "una nota nuestra" not "boletín"). The Spanish was written by Claude and needs a native read before launch. Spanish lines on the checkout demo that the page writes itself (validation messages, step labels) are not translated yet.
 
 ## Gate
 

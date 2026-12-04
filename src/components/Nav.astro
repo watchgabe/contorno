@@ -19,6 +19,11 @@ const count = homes.length;
   </div>
   <a href="/" class="cx-logo">contorno</a>
   <div class="cx-nav-r">
+    <div class="cx-lang" role="group" aria-label="Language" translate="no">
+      <button type="button" data-cx-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-cx-lang="es" aria-pressed="false" lang="es" aria-label="Español">ES</button>
+    </div>
     <a href="https://instagram.com/contornocollective" aria-label="Instagram" rel="noopener" target="_blank">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
     </a>
@@ -46,6 +51,11 @@ const count = homes.length;
   .cx-logo { font-family: "Gabarito", sans-serif; font-size: 22px !important; letter-spacing: -.01em !important; text-transform: lowercase !important; display: inline-flex; align-items: center; gap: 8px; }
   .cx-logo .cx-dot { width: 18px; height: 18px; }
   .cx-nav-r { display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
+  .cx-lang { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; letter-spacing: .06em; }
+  .cx-lang button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 4px 1px; cursor: pointer; opacity: .55; border-bottom: 1px solid transparent; }
+  .cx-lang button[aria-pressed="true"] { opacity: 1; border-bottom-color: currentColor; }
+  .cx-lang button:hover { opacity: 1; }
+  .cx-lang button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   .cx-btn { border: 1px solid var(--cx-dark); background: var(--cx-dark); color: var(--cx-bg) !important; padding: 8px 14px; }
   .cx-nav.is-dark .cx-btn { background: transparent; color: #F5F0E8 !important; border-color: rgba(245,240,232,.6); }
   .cx-nav.is-dark .cx-btn:hover { background: #F5F0E8; color: var(--cx-dark) !important; }
@@ -58,7 +68,15 @@ const count = homes.length;
     /* Phones: only room for The Homes and Build */
     .cx-nav-l a:not(:nth-child(1)):not(:nth-child(3)) { display: none; }
     .cx-logo { justify-self: center; }
-    .cx-nav-r a:first-child { display: none; }
+    .cx-nav-r a:not(.cx-btn) { display: none; }
+    .cx-nav-r { gap: 12px; }
+  }
+  @media (max-width: 520px) {
+    .cx-nav { padding: 0 12px; }
+    .cx-nav-l a:nth-child(3) { display: none; }
+    .cx-logo { font-size: 20px !important; }
+    .cx-nav-r { gap: 10px; }
+    .cx-btn { padding: 7px 10px; }
   }
   @media (prefers-reduced-motion: reduce) { .cx-nav, .cx-count { transition: none; } }
 </style>
